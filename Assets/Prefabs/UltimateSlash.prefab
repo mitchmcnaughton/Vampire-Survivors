@@ -81,6 +81,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5481274858072092008, guid: 9ddeee9b8ffc7d24fb2b021be4ea7d20, type: 3}
+      propertyPath: speed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481274858072092008, guid: 9ddeee9b8ffc7d24fb2b021be4ea7d20, type: 3}
       propertyPath: lifetime
       value: 1
       objectReference: {fileID: 0}

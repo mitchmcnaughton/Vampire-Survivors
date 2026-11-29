@@ -5,9 +5,11 @@ public class MeleeSlash : MonoBehaviour
 {
     // Complete each section marked TODO.
 
-    [Header("Slash Settings")]
+    [Header("Attack Settings")]
+    public float speed = 0f;
     public float lifetime = 0.25f;
     public int damage = 5;
+    public bool destroyOnHit = false;
 
     [Header("Debug")]
     public bool showDebugLogs = true;
@@ -47,16 +49,24 @@ public class MeleeSlash : MonoBehaviour
         if (isUltimate)
         {
             damage *= ultimateDamageMultiplier;
-            damage = damageAmount;
+            
         }
 
        
     }
 
+    private void Update()
+    {
+        if (speed >0f)
+        {
+            transform.Translate(Vector2.right * speed * Time.deltaTime, Space.Self);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         // TODO: Try to get the EnemyHealth component from the object that entered the trigger.
-        EnemyHealth enemy = other.GetComponent<EnemyHealth>();
+        EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
 
         // TODO: Check that enemy is not null.
         if (enemy != null)
@@ -70,6 +80,11 @@ public class MeleeSlash : MonoBehaviour
             {
                 Debug.Log("Melee Slash hit " + other.name + "for" + damage);
 
+            }
+
+            if(destroyOnHit)
+            {
+                Destroy(gameObject);
             }
 
         }

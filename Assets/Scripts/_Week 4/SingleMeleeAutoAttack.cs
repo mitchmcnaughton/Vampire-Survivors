@@ -48,12 +48,10 @@ public class SingleMeleeAutoAttack : MonoBehaviour
     {
         // TODO: Check if playerSpriteRenderer is null.
         // If it is, get the SpriteRenderer from this GameObject or its children.
-        if(playerSpriteRenderer == null)
+        if (playerSpriteRenderer == null)
         {
-            playerSpriteRenderer = GetComponent<SpriteRenderer>();
+            playerSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
-
-
 
         // Get the Animator if one has not been assigned.
         if (animator == null)
@@ -63,7 +61,6 @@ public class SingleMeleeAutoAttack : MonoBehaviour
 
         // TODO: Set the attack timer to the cooldown value.
         attackTimer = cooldown;
-
 
         if (showDebugLogs == true)
         {
@@ -89,7 +86,6 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         if (faceRightByDefault == true)
         {
             facingRight = playerSpriteRenderer.flipX == false;
-
         }
         else
         {
@@ -112,11 +108,9 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         if (attackTimer <= 0f)
         {
             // TODO: Call the Attack function.
-
             Attack();
 
             // TODO: Reset attackTimer to the cooldown value.
-
             attackTimer = cooldown;
         }
     }
@@ -125,7 +119,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
     {
         ultimateTimer -= Time.deltaTime;
 
-        if(Input.GetKeyDown(ultimateKey) && ultimateTimer <0f)
+        if (Input.GetKeyDown(ultimateKey) && ultimateTimer < 0f)
         {
             PerformUltimateAttack();
 
@@ -136,11 +130,9 @@ public class SingleMeleeAutoAttack : MonoBehaviour
     private void Attack()
     {
         // TODO: Call the function that performs the melee slash.
-
         PerformSlash();
 
         // TODO: Call the function that plays the attack animation.
-
         PlayAttackAnimation();
     }
 
@@ -182,26 +174,30 @@ public class SingleMeleeAutoAttack : MonoBehaviour
             return;
         }
 
-        // Choose which direction the slash should appear.
+        // Choose which direction the slash/bullet should appear.
         float direction = facingRight ? 1f : -1f;
-
-        //expanded version of above
-        // if (facingRight)
-        // {
-        //  direction = 1f;
-        // } else {
-        // direction = -f;
-        // }
 
         Vector3 localSpawnPosition = new Vector3(slashOffsetX * direction, slashOffsetY, 0f);
 
-        // Create the slash as a child of the player.
+        // Create the attack as a child of the player first so local offset is easy to place.
         GameObject slashObj = Instantiate(slashPrefab, transform);
-
         slashObj.transform.localPosition = localSpawnPosition;
         slashObj.transform.localRotation = Quaternion.identity;
 
-        if (flipSlashWhenFacingLeft == true)
+        // TODO: Get the MeleeSlash script from the slash object.
+        MeleeSlash slash = slashObj.GetComponentInChildren<MeleeSlash>();
+
+        bool isMovingProjectile = slash != null && slash.speed > 0f;
+
+        if (isMovingProjectile)
+        {
+            // Rotate the bullet so local Vector2.right points left when facing left.
+            slashObj.transform.localRotation = Quaternion.Euler(0f, 0f, facingRight ? 0f : 180f);
+
+            // Detach so moving or turning the player does not alter the bullet's flight path.
+            slashObj.transform.SetParent(null);
+        }
+        else if (flipSlashWhenFacingLeft == true)
         {
             // TODO: Get the SpriteRenderer from the slash object.
             SpriteRenderer slashRenderer = slashObj.GetComponentInChildren<SpriteRenderer>();
@@ -210,26 +206,20 @@ public class SingleMeleeAutoAttack : MonoBehaviour
             // If it exists, set its flipX value based on facingRight.
             if (slashRenderer != null)
             {
-                slashRenderer.flipX = facingRight;
+                slashRenderer.flipX = !facingRight;
             }
-
         }
-
-        // TODO: Get the MeleeSlash script from the slash object.
-        MeleeSlash slash = slashObj.GetComponentInChildren<MeleeSlash>();
 
         // TODO: Check that slash is not null.
         // If it exists, call Initialize and give it the player's damage.
         if (slash != null)
         {
             slash.Initialize(damage);
-            
         }
-
 
         if (showDebugLogs == true)
         {
-            Debug.Log("SingleMeleeAutoAttack: Auto slash spawned. FacingRight = " + facingRight + ", Damage = " + damage);
+            Debug.Log("SingleMeleeAutoAttack: Auto attack spawned. FacingRight = " + facingRight + ", Damage = " + damage);
         }
     }
 
@@ -262,7 +252,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
             ultimateRenderer.flipX = !facingRight;
         }
 
-        MeleeSlash ultimateSlash = ultimateObj.GetComponent<MeleeSlash>();
+        MeleeSlash ultimateSlash = ultimateObj.GetComponentInChildren<MeleeSlash>();
 
         if (ultimateSlash != null)
         {
@@ -276,5 +266,4 @@ public class SingleMeleeAutoAttack : MonoBehaviour
             Debug.Log("ULTIMATE ATTACK ACTIVATED!");
         }
     }
-    
 }
