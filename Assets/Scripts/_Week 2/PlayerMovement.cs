@@ -209,12 +209,12 @@ public class PlayerMovement : MonoBehaviour
         if (moveInput.x > 0f)
         {
             spriteRenderer.flipX = !faceRightByDefault;
-            Debug.Log("PlayerMovement:right");
+            //Debug.Log("PlayerMovement:right");
         }
         else if (moveInput.x < 0f)
         {
             spriteRenderer.flipX = faceRightByDefault;
-            Debug.Log("PlayerMovement:left");
+            //Debug.Log("PlayerMovement:left");
         }
     }
 }

@@ -7,6 +7,9 @@ public class EnemyDamageOnTouch : MonoBehaviour
     [Header("Damage")]
     public int contactDamage = 1;
 
+    [Header("Damage Scaling")]
+    public float damagescalePerLevel = 0.1f;
+
     [Header("Knockback")]
     public bool applyKnockback = true;
     public float knockbackDistance = 0.5f;
@@ -21,6 +24,7 @@ public class EnemyDamageOnTouch : MonoBehaviour
     [Header("Debug")]
     public bool showDebugLogs = true;
 
+    
     private void Start()
     {
         // TODO: Check if audioSource is null.
@@ -30,6 +34,13 @@ public class EnemyDamageOnTouch : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
         }
 
+    }
+
+    public void ScaleDamage(int playerLevel)
+    {
+        int levelBonus = Mathf.Max(0, playerLevel -1);
+        
+        contactDamage = Mathf.RoundToInt(contactDamage * (1f + (levelBonus * damagescalePerLevel)));
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

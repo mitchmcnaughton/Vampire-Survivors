@@ -11,6 +11,9 @@ public class EnemyHealth : MonoBehaviour
     public int maxHP = 3;
     public int currentHP;
 
+    [Header("Health Scaling")]
+    public float healthScalePerLevel = 0.2f;
+
     [Header("Rewards")]
     public int xpReward = 5;
     public int moneyReward = 1;
@@ -107,11 +110,12 @@ public class EnemyHealth : MonoBehaviour
             playerKills = FindFirstObjectByType<PlayerKills>();
         }
 
+        currentHP = maxHP;
     }
 
     private void Start()
     {
-        currentHP = maxHP;
+        
 
         if (showDebugLogs == true)
         {
@@ -140,6 +144,14 @@ public class EnemyHealth : MonoBehaviour
         {
             TakeDamage(debugDamageAmount);
         }
+    }
+
+    public void ScaleHealth(int playerLevel)
+    {
+        int levelBonus = Mathf.Max(0, playerLevel - 1);
+        //needs to be converted back to int
+        maxHP *=Mathf.RoundToInt(1f + (levelBonus * healthScalePerLevel));
+        currentHP = maxHP;
     }
 
     public void TakeDamage(int amount)

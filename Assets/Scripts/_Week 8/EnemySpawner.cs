@@ -39,6 +39,9 @@ public class EnemySpawner : MonoBehaviour
     [Header("Debug View")]
     public float spawnTimer = 0f;
 
+    [Header("References")]
+    public PlayerExperience playerExperience;
+
     // This collection stores all enemies created by this spawner.
     public List<GameObject> spawnedEnemies = new List<GameObject>();
 
@@ -310,6 +313,19 @@ public class EnemySpawner : MonoBehaviour
         // TODO: Instantiate enemyPrefab at spawnPosition.
         // Store the newly created GameObject in enemyObject.
         GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+
+        EnemyHealth enemyHealth = enemyObject.GetComponent<EnemyHealth>();
+        if (enemyHealth != null)
+        {
+            enemyHealth.ScaleHealth(playerExperience.level);
+            Debug.Log("EnemyHealth:Enemy health has been scaled to" + enemyHealth.maxHP);
+        }
+
+        EnemyDamageOnTouch enemyDamage = enemyObject.GetComponent<EnemyDamageOnTouch>();
+        if (enemyDamage != null)
+        {
+            enemyDamage.ScaleDamage(playerExperience.level);
+        }
 
 
 
