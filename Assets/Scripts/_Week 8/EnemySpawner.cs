@@ -9,7 +9,9 @@ public class EnemySpawner : MonoBehaviour
     [Header("Spawner Settings")]
     public GameObject enemyPrefab;
     public float spawnInterval = 2f;
-    public float spawnRadius = 8f;
+    public float spawnPadding = 2f;
+
+    private Camera mainCam;
 
     [Header("Animation")]
     public Animator animator;
@@ -62,6 +64,13 @@ public class EnemySpawner : MonoBehaviour
         if (gameManager == null)
         {
             gameManager = GetComponent<GameManager>();
+        }
+
+        mainCam = Camera.main;
+        
+        if(gameManager == null)
+        {
+            gameManager = FindFirstObjectByType<GameManager>();
         }
 
     }
@@ -288,11 +297,12 @@ public class EnemySpawner : MonoBehaviour
 
 
         // Generate a random position inside the spawn radius.
-        Vector2 randomOffset = Random.insideUnitCircle * spawnRadius;
+        //Vector2 randomOffset = Random.insideUnitCircle * spawnRadius;
+
 
         // TODO: Calculate the final spawn position using
         // this GameObject's position and randomOffset.
-        Vector3 spawnPosition = transform.position + (Vector3)randomOffset;
+        Vector3 spawnPosition = GetOffScreenPosition();
 
         
 
@@ -304,7 +314,7 @@ public class EnemySpawner : MonoBehaviour
 
 
         // TODO: Add enemyObject to the spawnedEnemies collection.
-
+        spawnedEnemies.Add(enemyObject);
 
 
         // TODO: Call PlaySpawnFeedback and give it spawnPosition.
@@ -318,7 +328,32 @@ public class EnemySpawner : MonoBehaviour
         }
 
     }
+    // to spawn the enemy off screen instead of at the spawner,
+    private Vector3 GetOffScreenPosition()
+    {
+        if (mainCam == null)
+        {
+            mainCam = Camera.main;
+        }
+    
+    //
+    int edge = Random.Range(0, 4);
+    Vector2 viewportPos = Vector2.zero;
+    //compact version of an if statement with all the cases dependent on what Random.Range gives.
+    switch (edge)
+        {
+            case 0: viewportPos = new Vector2(Random.value, 1f); break; // Top
+            case 1: viewportPos = new Vector2(Random.value, 0f); break; // Bottom
+            case 2: viewportPos = new Vector2(0f, Random.value); break; // Left
+            case 3: viewportPos = new Vector2(1f, Random.value); break; // Right
+        }
 
+        Vector3 worldPos = mainCam.ViewportToWorldPoint(new Vector3(viewportPos.x, viewportPos.y, mainCam.nearClipPlane));
+        worldPos.z = 0f; //changing the z component to 0 since its 2d and not needed
+
+        Vector2 pushDir = ((Vector2)worldPos - (Vector2)mainCam.transform.position).normalized;
+        return worldPos + (Vector3)(pushDir * spawnPadding);
+    }   
     public void DestroySpawnedEnemies()
     {
         // Loop through every GameObject in the spawnedEnemies collection.
@@ -385,6 +420,6 @@ public class EnemySpawner : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, spawnRadius);
+        Gizmos.DrawWireSphere(transform.position, spawnPadding);
     }
 }
