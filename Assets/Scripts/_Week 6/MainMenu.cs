@@ -8,6 +8,8 @@ public class MainMenu : MonoBehaviour
     [Header("Scene")]
     public string firstSceneName = "Main Game";
 
+    private bool isLoading = false;
+
     // Hook this function up to the Play UI Button.
     public void LoadScene()
     {

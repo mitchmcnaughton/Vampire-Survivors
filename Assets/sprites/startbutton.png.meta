@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: 176292056ebd4c94288f3076b831dd2e
+guid: b733a76a8b89c4a4db9741ca94bce278
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7957935339969012252
-    second: ultimateCooldownIcon_0
-  - first:
-      213: -6400821393089577725
-    second: ultimateCooldownIcon_1
-  - first:
-      213: 2806351206094027732
-    second: ultimateCooldownIcon_2
-  - first:
-      213: 2465851624547184971
-    second: ultimateCooldownIcon_3
-  - first:
-      213: 8187789818313530737
-    second: ultimateCooldownIcon_4
+      213: 4895499444567258611
+    second: startbutton_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -63,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 64
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -151,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ultimateCooldownIcon_0
+      name: startbutton_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
+        x: 202
+        y: 307
+        width: 133
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c12616c5704407e60800000000000000
-      internalID: 7957935339969012252
+      spriteID: 3f5bd8faece40f340800000000000000
+      internalID: 4895499444567258611
       vertices: []
       indices: 
       edges: []
@@ -176,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c9e7f6da0d52e304eb31904a4e33111b
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -186,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ultimateCooldownIcon_0: 7957935339969012252
+      startbutton_0: 4895499444567258611
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

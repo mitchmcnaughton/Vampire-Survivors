@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
- 
+
 public class LevelUpMenu : MonoBehaviour
 {
 
@@ -13,20 +13,26 @@ public class LevelUpMenu : MonoBehaviour
     public GameObject levelUpMenu;
 
     public bool isLevelUp = false;
-    private TMP_Text upgrade1Text;
-    private TMP_Text upgrade1Stat;
-    private TMP_Text upgrade2Text;
-    private TMP_Text upgrade2Stat;
-    private TMP_Text upgrade3Text;
-    private TMP_Text upgrade3Stat;
+    private TMP_Text upgrade1StatBefore;
+    private TMP_Text upgrade1StatAfter;
+    private TMP_Text upgrade2StatBefore;
+    private TMP_Text upgrade2StatAfter;
+    private TMP_Text upgrade3StatBefore;
+    private TMP_Text upgrade3StatAfter;
+
+    private string choiceOne;
+    private string choiceTwo;
+    private string choiceThree;
+
     [Header("Player stats")]
-    public PlayerMovement playerMovement; //for moveSpeed
+    public PlayerMovement playerMovement; //for moveSpeed and roll speed
     public SingleMeleeAutoAttack singleMeleeAutoAttack; //for damage + attack cooldown (cooldown) + ultimateCooldown
-    
+
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-     private void Start()
+    private void Start()
     {
         levelUpMenu.SetActive(false);
     }
@@ -34,7 +40,7 @@ public class LevelUpMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
 
@@ -63,118 +69,118 @@ public class LevelUpMenu : MonoBehaviour
     }
 
 
-
+    //the reasoning for the "after" sections being before the "before" sections is because i had to change the after part initially so this was easier
     public void UpgradeOneChoice(string choiceOne)
     {
-        GameObject upgradeText1 = GameObject.Find("Upgrade1Text");
-        upgrade1Text = upgradeText1.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat1After = GameObject.Find("Upgrade1StatAfter");
+        upgrade1StatAfter = upgradeStat1After.GetComponentInChildren<TMP_Text>();
 
-        GameObject upgradeStat1 = GameObject.Find("Upgrade1Stat");
-        upgrade1Stat = upgradeStat1.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat1Before = GameObject.Find("Upgrade1StatBefore");
+        upgrade1StatBefore = upgradeStat1Before.GetComponentInChildren<TMP_Text>();
 
-        if(choiceOne == "Attack Damage") 
+        if (choiceOne == "Attack Damage")
         {
-            upgrade1Text.text = "Attack Damage";
-            upgrade1Stat.text = singleMeleeAutoAttack.damage + "-->" + (singleMeleeAutoAttack.damage + 1);
-            
-        }   
+            upgrade1StatAfter.text = (singleMeleeAutoAttack.damage + 1).ToString();
+            upgrade1StatBefore.text = singleMeleeAutoAttack.damage.ToString();
+
+        }
         else if (choiceOne == "Attack Speed")
         {
-            upgrade1Text.text = "Attack Speed";
-            upgrade1Stat.text = singleMeleeAutoAttack.cooldown + "-->" + singleMeleeAutoAttack.cooldown * 0.9;
-        } 
+            upgrade1StatAfter.text = (singleMeleeAutoAttack.cooldown * 0.9).ToString();
+            upgrade1StatBefore.text = singleMeleeAutoAttack.cooldown.ToString();
+        }
         else if (choiceOne == "Move Speed")
         {
-            upgrade1Text.text = "Move Speed";
-            upgrade1Stat.text = playerMovement.moveSpeed + "-->" + (playerMovement.moveSpeed * 1.1);
-        } 
-        else if (choiceOne == "Ultimate Cooldown") 
-        {
-            upgrade1Text.text = "Ultimate Cooldown";
-            upgrade1Stat.text = singleMeleeAutoAttack.ultimateCooldown + "-->" + (singleMeleeAutoAttack.ultimateCooldown * 0.9);
-        
+            upgrade1StatAfter.text = (playerMovement.moveSpeed * 1.1).ToString();
+            upgrade1StatBefore.text = playerMovement.moveSpeed.ToString();
         }
-        else    if (choiceOne == "Ultimate Radius") 
+        else if (choiceOne == "Ultimate Cooldown")
         {
-            upgrade1Text.text = "Ultimate Radius";
-            upgrade1Stat.text = "idk what to put here";
+            upgrade1StatAfter.text = (singleMeleeAutoAttack.ultimateCooldown * 0.9).ToString();
+            upgrade1StatBefore.text = singleMeleeAutoAttack.ultimateCooldown.ToString();
+
+        }
+        else if (choiceOne == "Roll Distance")
+        {
+            upgrade1StatAfter.text = (playerMovement.rollSpeed * 1.15).ToString();
+            upgrade1StatBefore.text = playerMovement.rollSpeed.ToString();
         }
 
     }
 
     public void UpgradeTwoChoice(string choiceTwo)
     {
-        GameObject upgradeText2 = GameObject.Find("Upgrade2Text");
-        upgrade2Text = upgradeText2.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat2After = GameObject.Find("Upgrade2StatAfter");
+        upgrade2StatAfter = upgradeStat2After.GetComponentInChildren<TMP_Text>();
 
-        GameObject upgradeStat2 = GameObject.Find("Upgrade2Stat");
-        upgrade2Stat = upgradeStat2.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat2Before = GameObject.Find("Upgrade2StatBefore");
+        upgrade2StatBefore = upgradeStat2Before.GetComponentInChildren<TMP_Text>();
 
-        if(choiceTwo == "Attack Damage") 
+        if (choiceTwo == "Attack Damage")
         {
-            upgrade2Text.text = "Attack Damage";
-            upgrade2Stat.text = singleMeleeAutoAttack.damage + "-->" + (singleMeleeAutoAttack.damage + 1);
+            upgrade2StatAfter.text = (singleMeleeAutoAttack.damage + 1).ToString();
+            upgrade2StatBefore.text = singleMeleeAutoAttack.damage.ToString();
 
-        }   
+        }
         else if (choiceTwo == "Attack Speed")
         {
-            upgrade2Text.text = "Attack Speed";
-            upgrade2Stat.text = singleMeleeAutoAttack.cooldown + "-->" + (singleMeleeAutoAttack.cooldown * 0.9);
-        } 
+            upgrade2StatAfter.text = (singleMeleeAutoAttack.cooldown * 0.9).ToString();
+            upgrade2StatBefore.text = singleMeleeAutoAttack.cooldown.ToString();
+        }
         else if (choiceTwo == "Move Speed")
         {
-            upgrade2Text.text = "Move Speed";
-            upgrade2Stat.text = playerMovement.moveSpeed + "-->" + (playerMovement.moveSpeed * 1.1);
-        } 
-        else if (choiceTwo == "Ultimate Cooldown") 
-        {
-            upgrade2Text.text = "Ultimate Cooldown";
-            upgrade2Stat.text = singleMeleeAutoAttack.ultimateCooldown + "-->" + (singleMeleeAutoAttack.ultimateCooldown * 0.9);
-        
+            upgrade2StatAfter.text = (playerMovement.moveSpeed * 1.1).ToString();
+            upgrade2StatBefore.text = playerMovement.moveSpeed.ToString();
         }
-        else    if (choiceTwo == "Ultimate Radius") 
+        else if (choiceTwo == "Ultimate Cooldown")
         {
-            upgrade2Text.text = "Ultimate Radius";
-            upgrade2Stat.text = "idk what to put here";
+            upgrade2StatAfter.text = (singleMeleeAutoAttack.ultimateCooldown * 0.9).ToString();
+            upgrade2StatBefore.text = singleMeleeAutoAttack.ultimateCooldown.ToString();
+
+        }
+        else if (choiceTwo == "Roll Distance")
+        {
+            upgrade2StatAfter.text = (playerMovement.rollSpeed * 1.15).ToString();
+            upgrade2StatBefore.text = playerMovement.rollSpeed.ToString();
         }
 
     }
 
 
-  public void UpgradeThreeChoice(string choiceThree)
+    public void UpgradeThreeChoice(string choiceThree)
     {
-        GameObject upgradeText3 = GameObject.Find("Upgrade3Text");
-        upgrade3Text = upgradeText3.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat3After = GameObject.Find("Upgrade3StatAfter");
+        upgrade3StatAfter = upgradeStat3After.GetComponentInChildren<TMP_Text>();
 
-        GameObject upgradeStat3 = GameObject.Find("Upgrade3Stat");
-        upgrade3Stat = upgradeStat3.GetComponentInChildren<TMP_Text>();
+        GameObject upgradeStat3Before = GameObject.Find("Upgrade3StatBefore");
+        upgrade3StatBefore = upgradeStat3Before.GetComponentInChildren<TMP_Text>();
 
-        if(choiceThree == "Attack Damage") 
+        if (choiceThree == "Attack Damage")
         {
-            upgrade3Text.text = "Attack Damage";
-            upgrade3Stat.text = singleMeleeAutoAttack.damage + "-->" + (singleMeleeAutoAttack.damage + 1);
+            upgrade3StatAfter.text = (singleMeleeAutoAttack.damage + 1).ToString();
+            upgrade3StatBefore.text = singleMeleeAutoAttack.damage.ToString();
 
-        }   
+        }
         else if (choiceThree == "Attack Speed")
         {
-            upgrade3Text.text = "Attack Speed";
-            upgrade3Stat.text = singleMeleeAutoAttack.cooldown + "-->" + (singleMeleeAutoAttack.cooldown * 0.9);
-        } 
+            upgrade3StatAfter.text = (singleMeleeAutoAttack.cooldown * 0.9).ToString();
+            upgrade3StatBefore.text = singleMeleeAutoAttack.cooldown.ToString();
+        }
         else if (choiceThree == "Move Speed")
         {
-            upgrade3Text.text = "Move Speed";
-            upgrade3Stat.text = playerMovement.moveSpeed + "-->" + (playerMovement.moveSpeed * 1.1);
-        } 
-        else if (choiceThree == "Ultimate Cooldown") 
-        {
-            upgrade3Text.text = "Ultimate Cooldown";
-            upgrade3Stat.text = singleMeleeAutoAttack.ultimateCooldown + "-->" + (singleMeleeAutoAttack.ultimateCooldown * 0.9);
-        
+            upgrade3StatAfter.text = (playerMovement.moveSpeed * 1.1).ToString();
+            upgrade3StatBefore.text = playerMovement.moveSpeed.ToString();
         }
-        else if (choiceThree == "Ultimate Radius") 
+        else if (choiceThree == "Ultimate Cooldown")
         {
-            upgrade3Text.text = "Ultimate Radius";
-            upgrade3Stat.text = "idk what to put here";
+            upgrade3StatAfter.text = (singleMeleeAutoAttack.ultimateCooldown * 0.9).ToString();
+            upgrade3StatBefore.text = singleMeleeAutoAttack.ultimateCooldown.ToString();
+
+        }
+        else if (choiceThree == "Roll Distance")
+        {
+            upgrade3StatAfter.text = (playerMovement.rollSpeed * 1.15).ToString();
+            upgrade3StatBefore.text = playerMovement.rollSpeed.ToString();
         }
 
     }
@@ -183,10 +189,10 @@ public class LevelUpMenu : MonoBehaviour
 
     {
         //makes two lists one for the words
-        List<string> upgradeChoices = new List<string> { "Attack Damage", "Attack Speed", "Move Speed", "Ultimate Cooldown", "Ultimate Radius" };
+        List<string> upgradeChoices = new List<string> { "Attack Damage", "Attack Speed", "Move Speed", "Ultimate Cooldown", "Roll Distance" };
 
         List<Sprite> upgradeIcons;
-        
+
         //makes a list for the pictures associated with the stats(in order)
         Sprite[] loadedSprites = Resources.LoadAll<Sprite>("Upgrade Icons");
         upgradeIcons = new List<Sprite>(loadedSprites);
@@ -194,7 +200,7 @@ public class LevelUpMenu : MonoBehaviour
         //randomly chooses 3 choices from the list and removes them so they cant be picked again
         int choiceOneNo = Random.Range(0, 5);
 
-        string choiceOne = upgradeChoices[choiceOneNo];
+        choiceOne = upgradeChoices[choiceOneNo];
 
         UpgradeOneChoice(choiceOne);
 
@@ -207,7 +213,7 @@ public class LevelUpMenu : MonoBehaviour
 
         int choiceTwoNo = Random.Range(0, 4);
 
-        string choiceTwo = upgradeChoices[choiceTwoNo];
+        choiceTwo = upgradeChoices[choiceTwoNo];
 
         UpgradeTwoChoice(choiceTwo);
 
@@ -220,7 +226,7 @@ public class LevelUpMenu : MonoBehaviour
 
         int choiceThreeNo = Random.Range(0, 3);
 
-        string choiceThree = upgradeChoices[choiceThreeNo];
+        choiceThree = upgradeChoices[choiceThreeNo];
 
         UpgradeThreeChoice(choiceThree);
 
@@ -230,7 +236,7 @@ public class LevelUpMenu : MonoBehaviour
         GameObject imageObjOne = GameObject.Find("Upgrade 1 Image");
 
         if (imageObjOne != null)
-        { 
+        {
             Image uiImage1 = imageObjOne.GetComponent<Image>();
 
             if (uiImage1 != null)
@@ -289,80 +295,49 @@ public class LevelUpMenu : MonoBehaviour
 
     public void UpgradeStat1()
     {
-        ResumeLevelMenu();
-        if (upgrade1Text.text == "Attack Damage")
-        {
-            singleMeleeAutoAttack.damage += 1;
-        }
-        else if (upgrade1Text.text == "Attack Speed")
-        {
-            singleMeleeAutoAttack.cooldown *= 0.9f;
-        }
-        else if (upgrade1Text.text == "Move Speed")
-        {
-            playerMovement.moveSpeed *= 1.1f;
-        }
-        else if (upgrade1Text.text == "Ultimate Cooldown")
-        {
-            singleMeleeAutoAttack.ultimateCooldown *= 0.9f;
-        }
-        else if (upgrade1Text.text == "Ultimate Radius") 
-        {
-            // Implement the logic for upgrading Ultimate Radius here (might change)
-        }
-        Debug.Log("LevelUpMenu: UpgradeStat2 executed. Current stats - Damage: " + singleMeleeAutoAttack.damage + ", Cooldown: " + singleMeleeAutoAttack.cooldown + ", Move Speed: " + playerMovement.moveSpeed + ", Ultimate Cooldown: " + singleMeleeAutoAttack.ultimateCooldown);
+        ApplyUpgrade(choiceOne);
     }
 
-       public void UpgradeStat2()
+    public void UpgradeStat2()
     {
-        ResumeLevelMenu();
-        if (upgrade2Text.text == "Attack Damage")
-        {
-            singleMeleeAutoAttack.damage += 1;
-        }
-        else if (upgrade2Text.text == "Attack Speed")
-        {
-            singleMeleeAutoAttack.cooldown *= 0.9f;
-        }
-        else if (upgrade2Text.text == "Move Speed")
-        {
-            playerMovement.moveSpeed *= 1.1f;
-        }
-        else if (upgrade2Text.text == "Ultimate Cooldown")
-        {
-            singleMeleeAutoAttack.ultimateCooldown *= 0.9f;
-        }
-        else if (upgrade2Text.text == "Ultimate Radius") 
-        {
-            // Implement the logic for upgrading Ultimate Radius here (might change)
-        }
-        Debug.Log("LevelUpMenu: UpgradeStat2 executed. Current stats - Damage: " + singleMeleeAutoAttack.damage + ", Cooldown: " + singleMeleeAutoAttack.cooldown + ", Move Speed: " + playerMovement.moveSpeed + ", Ultimate Cooldown: " + singleMeleeAutoAttack.ultimateCooldown);
+        ApplyUpgrade(choiceTwo);
     }
-    
-       public void UpgradeStat3()
+
+    public void UpgradeStat3()
+    {
+        ApplyUpgrade(choiceThree);
+    }
+
+    private void ApplyUpgrade(string selectedChoice)
     {
         ResumeLevelMenu();
-        if (upgrade3Text.text == "Attack Damage")
+        if (selectedChoice == "Attack Damage")
         {
             singleMeleeAutoAttack.damage += 1;
+            Debug.Log("LevelUpMenu: Attack Damage Upgraded");
         }
-        else if (upgrade3Text.text == "Attack Speed")
+        else if (selectedChoice == "Attack Speed")
         {
             singleMeleeAutoAttack.cooldown *= 0.9f;
+            Debug.Log("LevelUpMenu: Attack Cooldown Upgraded");
         }
-        else if (upgrade3Text.text == "Move Speed")
+        else if (selectedChoice == "Move Speed")
         {
             playerMovement.moveSpeed *= 1.1f;
+            Debug.Log("LevelUpMenu: Move Speed Upgraded");
         }
-        else if (upgrade3Text.text == "Ultimate Cooldown")
+        else if (selectedChoice == "Ultimate Cooldown")
         {
             singleMeleeAutoAttack.ultimateCooldown *= 0.9f;
+            Debug.Log("LevelUpMenu: Ultimate Cooldown Upgraded");
         }
-        else if (upgrade3Text.text == "Ultimate Radius") 
+        else if (selectedChoice == "Roll Distance")
         {
-            // Implement the logic for upgrading Ultimate Radius here (might change)
+            
+            playerMovement.rollSpeed *= 1.15f;
+            Debug.Log("LevelUpMenu: Roll Distance Upgraded");
         }
-        Debug.Log("LevelUpMenu: UpgradeStat2 executed. Current stats - Damage: " + singleMeleeAutoAttack.damage + ", Cooldown: " + singleMeleeAutoAttack.cooldown + ", Move Speed: " + playerMovement.moveSpeed + ", Ultimate Cooldown: " + singleMeleeAutoAttack.ultimateCooldown);
+        
     }
 
 
