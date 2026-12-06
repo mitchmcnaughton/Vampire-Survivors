@@ -266,7 +266,7 @@ public class EnemyHealth : MonoBehaviour
 
         // TODO: Call the function that drops coins.
 
-        DropCoins();
+        //DropCoins();
 
         // TODO: Call the function that plays the death sound.
 
