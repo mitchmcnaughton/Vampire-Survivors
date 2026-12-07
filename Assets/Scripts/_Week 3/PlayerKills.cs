@@ -107,25 +107,20 @@ public class PlayerKills : MonoBehaviour
 
     private void UpdateKillsUI()
     {
-        if (useKillsText == false)
+        if (useKillsText && killsText != null)
         {
-            return;
+            killsText.text = killsPrefix + currentKills;
         }
 
         // TODO: Update the kills text using killsPrefix
         // and the player's current kills.
-        killsText.text = killsPrefix + currentKills;
-
-        if (killsText == null)
-        {
-            return;
-        }
+       
 
         if (gameOverKillsText != null)
         {
             // TODO: Display the player's total kills
             // on the Game Over screen.
-            gameOverKillsText.text = killsPrefix;
+            gameOverKillsText.text = currentKills.ToString();
 
 
         }

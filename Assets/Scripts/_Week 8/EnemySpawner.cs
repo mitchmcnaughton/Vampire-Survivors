@@ -41,6 +41,8 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("References")]
     public PlayerExperience playerExperience;
+    public EnemyHealth enemyHealth;
+    public EnemyDamageOnTouch enemyDamage;
 
     // This collection stores all enemies created by this spawner.
     public List<GameObject> spawnedEnemies = new List<GameObject>();
@@ -313,22 +315,33 @@ public class EnemySpawner : MonoBehaviour
         // TODO: Instantiate enemyPrefab at spawnPosition.
         // Store the newly created GameObject in enemyObject.
         GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+    
+        EnemyHealth spawnedHealth = enemyObject.GetComponentInChildren<EnemyHealth>();
 
-        EnemyHealth enemyHealth = enemyObject.GetComponent<EnemyHealth>();
-        if (enemyHealth != null)
+        if (spawnedHealth == null)
         {
-            enemyHealth.ScaleHealth(playerExperience.level);
-            Debug.Log("EnemyHealth:Enemy health has been scaled to" + enemyHealth.maxHP);
+            Debug.LogError("FAILED: Could not find EnemyHealth on " + enemyObject.name + " or its children!");
+        }
+        else if (playerExperience == null)
+        {
+            Debug.LogError("FAILED: playerExperience is not assigned in the EnemySpawner Inspector!");
+        }
+        else
+        {
+            spawnedHealth.ScaleHealth(playerExperience.level);
+            Debug.Log("SUCCESS: Enemy health scaled to " + spawnedHealth.maxHP);
         }
 
-        EnemyDamageOnTouch enemyDamage = enemyObject.GetComponent<EnemyDamageOnTouch>();
+
         if (enemyDamage != null)
         {
             enemyDamage.ScaleDamage(playerExperience.level);
         }
 
 
-
+        Debug.Log("TEST 1: enemyObject = " + enemyObject.name);
+        Debug.Log("TEST 2: has EnemyHealth = " + (enemyObject.GetComponentInChildren<EnemyHealth>() != null));
+        Debug.Log("TEST 3: has playerExperience = " + (playerExperience != null));
         // TODO: Add enemyObject to the spawnedEnemies collection.
         spawnedEnemies.Add(enemyObject);
 
